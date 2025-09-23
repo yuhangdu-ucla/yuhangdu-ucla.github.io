@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuhang Du- 个人主页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            background-image: radial-gradient(circle at 1px 1px, rgba(200, 200, 200, 0.08) 1px, transparent 0);
+            background-size: 2rem 2rem;
+            color: #d1d5db;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            @apply text-3xl font-bold text-cyan-400 mb-8 text-center;
+        }
+
+        .card {
+            @apply bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-xl p-6 transition-all duration-300 hover:border-cyan-400/50 hover:scale-[1.02] hover:shadow-2xl hover:shadow-cyan-500/10;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #22d3ee;
+            border: 3px solid #111827;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- 顶部导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 bg-gray-900/60 backdrop-blur-lg z-50 border-b border-gray-800">
+        <div class="container mx-auto max-w-5xl px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="#home" class="text-xl font-bold text-white tracking-wider">YUHANG DU</a>
+                <div class="hidden md:flex items-center space-x-8 text-sm">
+                    <a href="#about" class="text-gray-300 hover:text-cyan-400 transition-colors">About Me</a>
+                    <a href="#publications" class="text-gray-300 hover:text-cyan-400 transition-colors">Publications</a>
+                    <a href="#research" class="text-gray-300 hover:text-cyan-400 transition-colors">Research</a>
+                    <a href="#projects" class="text-gray-300 hover:text-cyan-400 transition-colors">项目经历</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主页/着陆页 -->
+    <section id="home" class="min-h-screen flex items-center justify-center text-center p-4">
+        <div>
+            <!-- 请将这里的图片链接替换为你自己的头像链接 -->
+            <img src="https://placehold.co/128x128/374151/e0e0e0?text=YD" alt="杜宇航头像" class="w-32 h-32 rounded-full mx-auto mb-5 border-4 border-gray-700 shadow-lg">
+            <h1 class="text-5xl font-bold text-white">Yuhang Du</h1>
+            <p class="mt-3 text-xl text-gray-400">Fudan University</p>
+            <p class="mt-2 text-lg text-cyan-400/80">Embodied Intelligence · Efficient Computing · Computer Architecture · Chip Design</p>
+            <div class="mt-8 flex justify-center space-x-6 text-gray-400">
+                <a href="mailto:22307130436@m.fudan.edu.cn" class="hover:text-cyan-400 transition-transform hover:scale-110" title="邮箱"><i data-lucide="mail" class="w-6 h-6"></i></a>
+                <!-- 建议在此处添加你的GitHub和LinkedIn链接 -->
+                <a href="#" class="hover:text-cyan-400 transition-transform hover:scale-110" title="GitHub (请替换链接)"><i data-lucide="github" class="w-6 h-6"></i></a>
+                <a href="#" class="hover:text-cyan-400 transition-transform hover:scale-110" title="LinkedIn (请替换链接)"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要内容容器 -->
+    <div class="container mx-auto max-w-4xl px-4 py-12">
+        <!-- 关于我 -->
+        <section id="about" class="mb-24">
+            <h2 class="section-title">关于我</h2>
+            <div class="card max-w-3xl mx-auto">
+                <p class="text-gray-300 leading-relaxed text-center">
+                    我是复旦大学微电子学院的一名充满热情的学生，主修嵌入式处理器和片上系统设计。我对算法、系统和硬件的协同设计，特别是在具身智能（Embodied AI）和高效计算领域，抱有浓厚的兴趣。我致力于通过创新的硬件和系统级解决方案，解决复杂的技术挑战。
+                </p>
+            </div>
+        </section>
+
+        <!-- 学术发表 -->
+        <section id="publications" class="mb-24">
+            <h2 class="section-title">Publications</h2>
+            <div class="space-y-6">
+                <div class="card">
+                    <h3 class="font-semibold text-white text-lg">ReCA: Integrated Acceleration for Real-Time and Efficient Cooperative Embodied Autonomous Agents</h3>
+                    <p class="text-gray-400 text-sm mt-1">ASPLOS 2025 (IAP Highlight)</p>
+                    <p class="text-xs text-gray-500 mt-2">Zishen Wan, Yuhang Du, Mohamed Ibrahim, et al.</p>
+                </div>
+                <div class="card">
+                    <h3 class="font-semibold text-white text-lg">Thinking and Moving: An Efficient Computing Approach for Integrated Task and Motion Planning in Cooperative Embodied Al Systems</h3>
+                    <p class="text-gray-400 text-sm mt-1">ICCAD 2024 (Invited Paper, Co-first author)</p>
+                    <p class="text-xs text-gray-500 mt-2">Zishen Wan*, Yuhang Du*, Mohamed Ibrahim, et al.</p>
+                </div>
+                 <div class="card">
+                    <h3 class="font-semibold text-white text-lg">An Efficient Computing Approach for Integrated Task and Motion Planning in Cooperative Embodied Al Systems</h3>
+                    <p class="text-gray-400 text-sm mt-1">MICRO 2024 Workshop on Robotics Acceleration with Computing Hardware (RoboARCH)</p>
+                    <p class="text-xs text-gray-500 mt-2">Zishen Wan, Yuhang Du, Mohamed Ibrahim, et al.</p>
+                </div>
+                <div class="card">
+                    <h3 class="font-semibold text-white text-lg">System-level Analysis and Integrated Acceleration for Real-time and Efficient Embodied Al Systems</h3>
+                    <p class="text-gray-400 text-sm mt-1">The Seventh Young Architect Workshop (YArch)</p>
+                    <p class="text-xs text-gray-500 mt-2">Yuhang Du, Zishen Wan, Yang (Katie) Zhao</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 研究经历 -->
+        <section id="research" class="mb-24">
+            <h2 class="section-title">Research Project</h2>
+            <div class="relative border-l-2 border-gray-700 ml-4 pl-8 space-y-12">
+                <div class="relative timeline-item">
+                    <p class="absolute -left-12 top-0.5 text-sm text-gray-400 text-right w-20 md:-left-16">2024.01 - 至今</p>
+                    <h3 class="font-semibold text-white text-lg">具身智能的算法/系统/硬件协同设计研究</h3>
+                    <ul class="mt-3 list-disc list-inside text-gray-300 space-y-1 text-sm">
+                        <li>对具身智能进行首次全面的系统级分析，识别延迟、可扩展性和效率方面的关键瓶颈。</li>
+                        <li>开发了ReCA，一个集成的算法-硬件协同设计框架，以加速协作式具身智能体系统。</li>
+                        <li>设计并实现了一种新颖的分层协作规划方案和双内存结构。</li>
+                         <li>设计了一个异构硬件系统，在FPGA上配备了定制的A-star加速器。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="text-center mt-24 mb-8 text-gray-500 text-sm">
+        <p>&copy; 2024 Yuhang Du. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
+
