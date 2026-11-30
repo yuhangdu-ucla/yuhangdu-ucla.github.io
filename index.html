@@ -50,10 +50,11 @@
     <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#build">Building</a>
+      <a href="#projects">Projects</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
-      <a href="#notes" id="nav-notes" hidden>Notes</a>
+      <a href="#blogs" id="nav-blogs" hidden>Blogs</a>
     </nav>
     <button class="theme" id="theme" type="button" aria-label="Switch between dark and light">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -123,6 +124,35 @@
       <p>If you care about the same problem, I would be glad to talk.</p>
       <a class="cta" href="mailto:yuhangdu@g.ucla.edu?subject=Computing%20infrastructure%20for%20physical%20intelligence">Get in touch</a>
     </div>
+  </div>
+</section>
+
+<!-- ====================================================== projects ======================================================
+     To add a project: copy one <li class="project"> block. The picture is optional. -->
+<section class="block" id="projects">
+  <div class="wrap reveal">
+    <h2>Projects</h2>
+    <ul class="projects">
+      <li class="project">
+        <a class="shot" href="/branchwam-site/" aria-label="Open the BranchWAM project page">
+          <picture>
+            <source type="image/webp" srcset="assets/img/branchwam-640.webp 640w, assets/img/branchwam-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 812px">
+            <img src="assets/img/branchwam-640.jpg" srcset="assets/img/branchwam-640.jpg 640w, assets/img/branchwam-1280.jpg 1280w" sizes="(max-width: 860px) 100vw, 812px" width="1280" height="417" loading="lazy" alt="Three runs of the same robot task: with free inference, with BranchWAM, and with the official pipeline">
+          </picture>
+        </a>
+        <div class="pbody">
+          <h3><a href="/branchwam-site/">BranchWAM</a></h3>
+          <p class="ptag">How far is real time for robots that imagine?</p>
+          <p>World action models let a robot imagine several futures and act on the best one, but on the robot's own chip that planning is far too slow. BranchWAM writes the inference as a tree, removes the compute that never reaches the robot's hands, and plans within a deadline. On Jetson Thor, planning over sixteen futures runs <b>7.7× faster</b> at equivalent closed-loop success.</p>
+          <ul class="chips">
+            <li>World action models</li>
+            <li>Edge inference</li>
+            <li>Jetson Thor</li>
+          </ul>
+          <div class="plinks"><a href="/branchwam-site/">Project page and demo videos</a></div>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -286,12 +316,12 @@
   </div>
 </section>
 
-<!-- ====================================================== notes ======================================================
-     Hidden until notes/notes.js lists at least one note. See README.md, "Write a note". -->
-<section class="block" id="notes" hidden>
+<!-- ====================================================== blogs ======================================================
+     Hidden until blog/posts.js lists at least one post. See README.md. -->
+<section class="block" id="blogs" hidden>
   <div class="wrap reveal">
-    <h2>Notes</h2>
-    <ul class="notes" id="notes-list"></ul>
+    <h2>Blogs</h2>
+    <ul class="posts" id="posts-list"></ul>
   </div>
 </section>
 
@@ -304,7 +334,7 @@
   </div>
 </footer>
 
-<script src="notes/notes.js"></script>
+<script src="blog/posts.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notes · Yuhang Du</title>
+<title>Blogs · Yuhang Du</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script>
@@ -17,7 +17,7 @@
 <header class="nav solid" id="nav">
   <div class="wrap">
     <a class="brand" href="./">YUHANG DU</a>
-    <nav aria-label="Sections"><a href="./#about">About</a><a href="./#publications">Publications</a><a href="./#notes">Notes</a></nav>
+    <nav aria-label="Sections"><a href="./#about">About</a><a href="./#projects">Projects</a><a href="./#publications">Publications</a><a href="./#blogs">Blogs</a></nav>
     <button class="theme" id="theme" type="button" aria-label="Switch between dark and light">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -26,30 +26,30 @@
 </header>
 <main class="article">
   <div class="wrap">
-    <a class="back" href="./#notes">← All notes</a>
-    <h1 id="title">Notes</h1>
+    <a class="back" href="./#blogs">← All posts</a>
+    <h1 id="title">Blogs</h1>
     <p class="meta" id="meta"></p>
-    <div class="md" id="body"><noscript>This page needs JavaScript to show the note.</noscript></div>
+    <div class="md" id="body"><noscript>This page needs JavaScript to show the post.</noscript></div>
   </div>
 </main>
 <footer><div class="wrap"><span>© 2026 Yuhang Du</span><span><a href="./">Home</a></span></div></footer>
-<script src="notes/notes.js"></script>
+<script src="blog/posts.js"></script>
 <script src="assets/vendor/marked.umd.js"></script>
 <script src="assets/site.js"></script>
 <script>
-  /* note.html?n=<slug> shows notes/<slug>.md. The slug must be listed in notes/notes.js. */
+  /* post.html?p=<slug> shows blog/<slug>.md. The slug must be listed in blog/posts.js. */
   (function () {
-    var slug = new URLSearchParams(location.search).get("n") || "";
-    var note = (window.NOTES || []).filter(function (n) { return n.slug === slug; })[0];
+    var slug = new URLSearchParams(location.search).get("p") || "";
+    var note = (window.POSTS || []).filter(function (n) { return n.slug === slug; })[0];
     var title = document.getElementById("title"), meta = document.getElementById("meta"), body = document.getElementById("body");
-    function fail(msg) { title.textContent = "Note not found"; body.textContent = msg; }
-    if (!/^[a-z0-9-]+$/.test(slug) || !note) return fail("There is no note at this address.");
+    function fail(msg) { title.textContent = "Post not found"; body.textContent = msg; }
+    if (!/^[a-z0-9-]+$/.test(slug) || !note) return fail("There is no post at this address.");
     title.textContent = note.title; document.title = note.title + " · Yuhang Du";
     meta.textContent = window.fmtDate(note.date);
-    fetch("notes/" + slug + ".md", { cache: "no-cache" })
+    fetch("blog/" + slug + ".md", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (md) { body.innerHTML = marked.parse(md.replace(/^\s*<!--[\s\S]*?-->\s*/, "")); })
-      .catch(function () { fail("The text of this note could not be loaded."); });
+      .catch(function () { fail("The text of this post could not be loaded."); });
   })();
 </script>
 </body>

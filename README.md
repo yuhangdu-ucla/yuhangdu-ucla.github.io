@@ -9,10 +9,10 @@ minute after it is committed.
 ```
 index.html          the whole page: every section is plain HTML, edit it directly
 assets/site.css     colors (dark and light), layout
-assets/site.js      theme switch, menu highlight, the notes list
-assets/img/         the portrait (two sizes, JPEG and WebP), the link-preview card, the icon
-notes/              notes.js lists the notes; each note is one Markdown file
-note.html           shows one note
+assets/site.js      theme switch, menu highlight, the list of blog posts
+assets/img/         the portrait (two sizes, JPEG and WebP), project pictures, the link-preview card, the icon
+blog/               posts.js lists the posts; a post is one Markdown file, or a link to a post elsewhere
+post.html           shows one post
 ```
 
 ## 怎么更新
@@ -41,13 +41,21 @@ note.html           shows one note
 
 **加一段经历 / 荣誉**：在对应的 `<ul class="timeline">` 里复制一个 `<li>`。
 
-**写一篇笔记**（Notes 板块在有第一篇笔记之前不显示）：
+**加一个项目**：在 `<ul class="projects">` 里复制一个 `<li class="project">` 块，改标题、一句话、正文和链接。图片可选：
+放一张宽图到 `assets/img/`，或者把 `<a class="shot">…</a>` 整段删掉。
 
-1. 把 `notes/_template.md` 复制为 `notes/<slug>.md`，用 Markdown 写正文。`<slug>` 只能用小写字母、数字和连字符，例如 `why-edge-ai-is-slow`。
-2. 在 `notes/notes.js` 的列表里加一行：
+**写一篇博客**（Blogs 板块在有第一篇之前不显示），两种方式都是在 `blog/posts.js` 的列表里加一行：
+
+- 文章放在本站：把 `blog/_template.md` 复制为 `blog/<slug>.md`，用 Markdown 写正文（`<slug>` 只能用小写字母、数字和连字符），然后加
 
 ```js
 { slug: "why-edge-ai-is-slow", title: "Why edge AI is slow", date: "2026-12-01", summary: "One sentence about it." },
+```
+
+- 文章在别处（公众号、知乎、其他网站）：直接给地址
+
+```js
+{ url: "https://example.com/my-post", title: "My post", date: "2026-12-01", summary: "One sentence about it." },
 ```
 
 **换照片**：替换 `assets/img/` 下的四个 `yuhang-du-*` 文件（360 和 720 像素的正方形，JPEG 和 WebP 各一份）。
@@ -61,5 +69,5 @@ note.html           shows one note
 
 ## Third-party code
 
-`assets/vendor/marked.umd.js` is [marked](https://github.com/markedjs/marked) 18.3.0 (MIT), used to show notes.
+`assets/vendor/marked.umd.js` is [marked](https://github.com/markedjs/marked) 18.3.0 (MIT), used to show blog posts.
 Its license is in `assets/vendor/marked.LICENSE.txt`.

@@ -16,25 +16,29 @@
   function onScroll() { if (nav) nav.classList.toggle("solid", window.scrollY > 24 || !document.querySelector(".hero")); }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  // notes: listed in notes/notes.js, newest first; the section stays hidden while the list is empty
-  var notes = (window.NOTES || []).filter(function (n) { return n && /^[a-z0-9-]+$/.test(n.slug || ""); })
-    .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  // blogs: listed in blog/posts.js, newest first; the section stays hidden while the list is empty.
+  // A post either lives here (slug -> blog/<slug>.md, shown by post.html) or elsewhere (url).
+  var posts = (window.POSTS || []).filter(function (n) {
+    return n && n.title && (/^[a-z0-9-]+$/.test(n.slug || "") || /^https?:\/\//.test(n.url || ""));
+  }).sort(function (a, b) { return (a.date || "") < (b.date || "") ? 1 : -1; });
   window.fmtDate = function (iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); if (!m) return iso || "";
     return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1] + " " + (+m[3]) + ", " + m[1];
   };
-  var list = document.getElementById("notes-list");
-  if (list && notes.length) {
-    notes.slice(0, 8).forEach(function (n) {
+  var list = document.getElementById("posts-list");
+  if (list && posts.length) {
+    posts.forEach(function (n) {
       var li = document.createElement("li"), t = document.createElement("time"), a = document.createElement("a");
-      t.dateTime = n.date; t.textContent = window.fmtDate(n.date);
-      a.href = "note.html?n=" + encodeURIComponent(n.slug); a.textContent = n.title;
+      t.dateTime = n.date || ""; t.textContent = window.fmtDate(n.date);
+      a.textContent = n.title;
+      if (n.url) { a.href = n.url; a.rel = "noopener"; a.target = "_blank"; a.className = "ext"; }
+      else a.href = "post.html?p=" + encodeURIComponent(n.slug);
       li.appendChild(t); li.appendChild(a);
       if (n.summary) { var p = document.createElement("p"); p.textContent = n.summary; li.appendChild(p); }
       list.appendChild(li);
     });
-    document.getElementById("notes").hidden = false;
-    var nl = document.getElementById("nav-notes"); if (nl) nl.hidden = false;
+    document.getElementById("blogs").hidden = false;
+    var nl = document.getElementById("nav-blogs"); if (nl) nl.hidden = false;
   }
 
   // highlight the section in view
@@ -49,7 +53,7 @@
     doc.classList.add("anim");                          // from here on, sections fade in as they come into view
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.01 });                            // as soon as any part is in view, also for the last section
     document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
   } else {
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
