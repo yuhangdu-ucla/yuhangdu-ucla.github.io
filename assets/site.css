@@ -199,13 +199,13 @@ footer { margin-top: 72px; border-top: 1px solid var(--hair); padding: 30px 0 56
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 footer a { color: var(--ink-2); }
 
-/* gentle reveal on scroll. site.js adds .anim itself, so if that script ever fails to load nothing stays hidden;
-   never when the visitor asks for less motion */
-.anim .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.anim .reveal.in { opacity: 1; transform: none; }
+/* gentle reveal on scroll, fail-open: a section is hidden (.pre) only after the browser itself has reported that it
+   is below the fold, so if the script or the observer never runs, everything simply stays visible */
+.reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.pre { opacity: 0; transform: translateY(14px); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .anim .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, .reveal.pre { opacity: 1; transform: none; transition: none; }
   .cue svg { animation: none; }
 }
 @media (max-width: 640px) {

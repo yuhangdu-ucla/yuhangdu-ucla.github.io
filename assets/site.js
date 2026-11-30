@@ -50,12 +50,16 @@
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll("section.block[id]").forEach(function (s) { spy.observe(s); });
-    doc.classList.add("anim");                          // from here on, sections fade in as they come into view
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.01 });                            // as soon as any part is in view, also for the last section
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-  } else {
-    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+    // sections fade in as they come into view. A section is hidden only once the observer has reported it as out of
+    // view, and shown again by the same observer, so nothing can stay hidden if observing does not work.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); }
+          else e.target.classList.add("pre");
+        });
+      }, { threshold: 0.01 });
+      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    }
   }
 })();
