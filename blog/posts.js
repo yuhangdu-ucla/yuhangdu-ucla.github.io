@@ -8,6 +8,9 @@
 
    A post that lives somewhere else: give its address instead of a slug
         { url: "https://example.com/my-post", title: "My post", date: "2026-12-01", summary: "One sentence about it." },
+
+   A post that is not in English: add its language, so the browser picks the right fonts and line breaks
+        lang: "zh-CN"
 */
 window.POSTS = [
 ];

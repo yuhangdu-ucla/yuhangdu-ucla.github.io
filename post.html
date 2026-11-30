@@ -45,6 +45,7 @@
     function fail(msg) { title.textContent = "Post not found"; body.textContent = msg; }
     if (!/^[a-z0-9-]+$/.test(slug) || !note) return fail("There is no post at this address.");
     title.textContent = note.title; document.title = note.title + " · Yuhang Du";
+    if (note.lang) { title.lang = note.lang; body.lang = note.lang; }
     meta.textContent = window.fmtDate(note.date);
     fetch("blog/" + slug + ".md", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })

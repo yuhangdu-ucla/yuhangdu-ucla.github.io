@@ -33,8 +33,9 @@
       a.textContent = n.title;
       if (n.url) { a.href = n.url; a.rel = "noopener"; a.target = "_blank"; a.className = "ext"; }
       else a.href = "post.html?p=" + encodeURIComponent(n.slug);
+      if (n.lang) a.lang = n.lang;
       li.appendChild(t); li.appendChild(a);
-      if (n.summary) { var p = document.createElement("p"); p.textContent = n.summary; li.appendChild(p); }
+      if (n.summary) { var p = document.createElement("p"); p.textContent = n.summary; if (n.lang) p.lang = n.lang; li.appendChild(p); }
       list.appendChild(li);
     });
     document.getElementById("blogs").hidden = false;

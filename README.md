@@ -52,6 +52,8 @@ post.html           shows one post
 { slug: "why-edge-ai-is-slow", title: "Why edge AI is slow", date: "2026-12-01", summary: "One sentence about it." },
 ```
 
+  中文文章在这一行里加上 `lang: "zh-CN"`，浏览器会用合适的中文字体和行距。表格、待办清单（`- [ ]`）、代码块都支持。
+
 - 文章在别处（公众号、知乎、其他网站）：直接给地址
 
 ```js
