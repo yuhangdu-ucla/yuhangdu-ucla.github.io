@@ -46,6 +46,7 @@
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
     document.querySelectorAll("section.block[id]").forEach(function (s) { spy.observe(s); });
+    doc.classList.add("anim");                          // from here on, sections fade in as they come into view
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
