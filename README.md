@@ -1,6 +1,6 @@
-# samuel-yuhang.github.io
+# yuhangdu-ucla.github.io
 
-Source of [samuel-yuhang.github.io](https://samuel-yuhang.github.io/), the homepage of Yuhang Du.
+Source of [yuhangdu-ucla.github.io](https://yuhangdu-ucla.github.io/), the homepage of Yuhang Du.
 
 A static site: plain HTML, one stylesheet, one small script. No build step, no framework, and nothing loaded from
 other servers, so it opens fast everywhere. GitHub Pages serves the `main` branch as it is; a change is live about a
