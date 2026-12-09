@@ -3,12 +3,40 @@
   var doc = document.documentElement;
 
   // theme: follows the system until the visitor picks one
+  var sysLight = window.matchMedia("(prefers-color-scheme: light)");
+  function isLight() { return doc.dataset.theme ? doc.dataset.theme === "light" : sysLight.matches; }
+
+  // the sky dial on the first screen: night on top, dusk below; each switch turns it half a revolution, always the
+  // same way round. --turn is on the root so the small dial in the switch turns with it.
+  var hero = document.getElementById("hero"), sky = document.getElementById("sky");
+  var turn = isLight() ? 180 : 0;
+  function setTurn() { doc.style.setProperty("--turn", turn + "deg"); }
+  setTurn();
+  if (hero && sky) {
+    var planet = hero.querySelector(".planet");
+    var layout = function () {
+      var h = hero.getBoundingClientRect(), p = planet.getBoundingClientRect();
+      var W = h.width, H = h.height, D = 0.1 * H;
+      var st = sky.style;
+      st.setProperty("--W", W + "px"); st.setProperty("--H", H + "px"); st.setProperty("--D", D + "px");
+      st.setProperty("--R", Math.ceil(Math.hypot(W / 2, H + D)) + 4 + "px");
+      st.setProperty("--px", p.left - h.left + p.width / 2 + "px"); st.setProperty("--py", p.top - h.top + p.height / 2 + "px");
+    };
+    layout();
+    if ("ResizeObserver" in window) new ResizeObserver(layout).observe(hero); else window.addEventListener("resize", layout);
+    sky.classList.add("ready");
+    // animate only changes made after the first paint
+    requestAnimationFrame(function () { requestAnimationFrame(function () { sky.classList.add("anim"); doc.classList.add("theme-anim"); }); });
+  }
+  function follow() { if ((turn % 360 === 180) !== isLight()) { turn += 180; setTurn(); } }
+  if (sysLight.addEventListener) sysLight.addEventListener("change", follow);
+
   var btn = document.getElementById("theme");
   if (btn) btn.addEventListener("click", function () {
-    var now = doc.dataset.theme || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    var next = now === "dark" ? "light" : "dark";
+    var next = isLight() ? "dark" : "light";
     doc.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch (e) {}
+    follow();
   });
 
   // the bar turns solid once the first screen starts to scroll away

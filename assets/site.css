@@ -84,18 +84,48 @@ button { font: inherit; color: inherit; }
 :root[data-theme="light"] .theme .sun { display: block; } :root[data-theme="light"] .theme .moon { display: none; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .theme .sun { display: block; } :root:not([data-theme="dark"]) .theme .moon { display: none; } }
 
-/* ---- first screen: an oil-painted planet on a brushed black canvas. It stays night in both themes, like a painting
-   hung on the page; .night gives it (and the bar above it, before scrolling) the dark colors. */
+/* ---- first screen: a painted sky on a dial. Night (oil-painted planet on brushed black) is the top half; dusk (an
+   evening star in the afterglow) is the bottom half, upside down. The theme turns the dial half a revolution around a
+   pivot just below the screen (see site.js). Text on it keeps the dark colors in both themes (.night), and so does the
+   bar above it before scrolling. */
 .night, .js .nav:not(.solid) {
   --bg: #0a0a0b; --surface: #121213; --ink: #ece6d9; --ink-2: #a8a295; --ink-3: #77736a; --hair: #2e2d31;
   --accent: #d4b06a; --accent-ink: #0a0a0b; color: var(--ink);
 }
 .hero { min-height: min(100vh, 1080px); min-height: min(100svh, 1080px); display: grid; place-items: center; text-align: center; padding: 120px 24px 84px; position: relative; overflow: hidden; isolation: isolate;
   background: #0a0a0b url("img/canvas.jpg") center / 900px; }
-.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 140px; background: linear-gradient(transparent, #0a0a0b); z-index: 0; pointer-events: none; }
-.hero > div { position: relative; z-index: 1; }
+.hero::before, .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 140px; z-index: 0; pointer-events: none; transition: opacity 0.8s ease 0.45s; }
+.hero::after { background: linear-gradient(transparent, #0a0a0b); }
+.hero::before { background: linear-gradient(transparent, #f3eee3); opacity: 0; }
+:root[data-theme="light"] .hero::before { opacity: 1; } :root[data-theme="light"] .hero::after { opacity: 0; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .hero::before { opacity: 1; } :root:not([data-theme="dark"]) .hero::after { opacity: 0; } }
+:root[data-theme="light"] .hero { background: linear-gradient(#121129, #2e2a62 45%, #564884 75%, #e59f84 92%, #fbe7c2); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .hero { background: linear-gradient(#121129, #2e2a62 45%, #564884 75%, #e59f84 92%, #fbe7c2); } }
+
+.sky { --R: 1600px; --W: 100vw; --H: 100vh; --D: 10vh; --px: 50vw; --py: 30vh;
+  position: absolute; left: calc(var(--W) / 2 - var(--R)); top: calc(var(--H) + var(--D) - var(--R)); width: calc(var(--R) * 2); height: calc(var(--R) * 2);
+  transform: rotate(var(--turn, 0deg)); z-index: -1; pointer-events: none; opacity: 0; }
+.sky.ready { opacity: 1; }
+.sky.anim { transition: transform 1.5s cubic-bezier(0.62, 0, 0.3, 1); }
+.no-js .sky { display: none; }
+.half { position: absolute; left: 0; top: 0; width: 100%; height: 50%; overflow: hidden; }
+.half-night { background: #0a0a0b url("img/canvas.jpg") 0 0 / 900px; }
+.half-day { transform: rotate(180deg); transform-origin: 50% 100%; background: #121129; }
+.dusk { position: absolute; left: calc(var(--R) - var(--H) * 1.6); bottom: 0; width: calc(var(--H) * 3.2); max-width: none; height: auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+/* the line between night and dusk: a gold scale that sweeps across while the dial turns */
+.meridian { position: absolute; left: 0; top: calc(50% - 5px); width: 100%; height: 11px; opacity: 0.7;
+  background: linear-gradient(#d4b06a, #d4b06a) center / 100% 1px no-repeat, repeating-linear-gradient(90deg, #d4b06a 0 1px, transparent 1px 22px) center / 100% 5px no-repeat, repeating-linear-gradient(90deg, #d4b06a 0 1px, transparent 1px 110px) center / 100% 11px no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+/* the switch is a small dial that turns with the sky */
+.dialbtn .dial { width: 18px; height: 18px; transform: rotate(var(--turn, 0deg)); }
+.theme-anim .dialbtn .dial { transition: transform 1.5s cubic-bezier(0.62, 0, 0.3, 1); }
+.dialbtn:hover { color: var(--accent); }
+.hero > div:not(.sky) { position: relative; z-index: 1; }
 .planet { position: relative; width: var(--av); height: var(--av); margin: 0 auto 56px; }
-.painting { position: absolute; left: 50%; top: 50%; width: calc(var(--av) * 4); max-width: none; height: auto; transform: translate(-50%, -50%); z-index: -1; pointer-events: none; user-select: none; }
+.painting { position: absolute; left: calc(var(--R) - var(--W) / 2 + var(--px)); top: calc(var(--R) - var(--H) - var(--D) + var(--py)); width: calc(var(--av) * 4); max-width: none; height: auto; transform: translate(-50%, -50%); user-select: none; }
+/* without the script there is no dial: the night planet sits in its place */
+.no-js .planet::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--av) * 4); aspect-ratio: 4 / 3; transform: translate(-50%, -50%); background: url("img/planet-800.webp") center / contain no-repeat; z-index: -1; }
 .hero h1 { font-family: var(--serif); font-size: clamp(54px, 9.5vw, 92px); line-height: 1; letter-spacing: -0.01em; font-weight: 500; }
 .hero h1 span { display: block; font-family: var(--sans); font-size: max(15px, 0.2em); font-weight: 400; letter-spacing: 0.5em; padding-left: 0.5em; color: var(--ink-3); margin-top: 18px; }
 .role { margin-top: 26px; font-size: clamp(17px, 2.4vw, 20px); color: var(--ink); }
@@ -243,6 +273,7 @@ footer a:hover { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .reveal.pre { opacity: 1; transform: none; transition: none; }
+  .sky.anim, .theme-anim .dialbtn .dial { transition: none; }
   .cue svg { animation: none; }
 }
 @media (max-width: 640px) {
@@ -260,7 +291,7 @@ footer a:hover { color: var(--accent); }
   section.block { padding-top: 56px; }
 }
 @media print {
-  .nav, .cue, .theme, .planet, body::after { display: none; }
+  .nav, .cue, .theme, .planet, .sky, body::after { display: none; }
   body { background: #fff; color: #000; }
   .hero { min-height: 0; padding: 20px 0; background: none; color: #000; }
 }

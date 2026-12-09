@@ -11,8 +11,8 @@ index.html          the whole page: every section is plain HTML, edit it directl
 assets/site.css     colors (night and ivory paper), fonts, layout
 assets/fonts/       Cormorant Garamond for headings (OFL), cut down to Latin
 assets/site.js      theme switch, menu highlight, the list of blog posts
-assets/img/         the planet painting and canvas, project pictures, the link-preview card, the icon
-tools/paint_planet.py optional: repaints the planet picture and the black canvas on the first screen
+assets/img/         the first-screen paintings, project pictures, the link-preview card, the icon
+tools/paint_*.py    optional: repaint the first-screen pictures (night planet, black canvas, dusk sky, evening star)
 blog/               posts.js lists the posts; a post is one Markdown file, or a link to a post elsewhere
 post.html           shows one post
 ```
@@ -62,15 +62,20 @@ post.html           shows one post
 { url: "https://example.com/my-post", title: "My post", date: "2026-12-01", summary: "One sentence about it." },
 ```
 
-**首屏的星球画**：是一张程序生成的"油画"（`assets/img/planet-800.webp`、`planet-1600.webp`，透明背景），叠在刷过的黑色画布
-`assets/img/canvas.jpg`（可平铺）上。首屏在深浅两种主题下都保持深色，像挂在页面上的一幅画。想重画：编辑
-`tools/paint_planet.py`（环的大小 `RX`、`RY`、倾角 `TILT`，颜色 `SILVER`、`GOLD`，随机种子在开头），运行
-`python3 tools/paint_planet.py <输出目录>`（需要 numpy、Pillow、scipy），把生成的三个文件拷回 `assets/img/`。
-主色在 `site.css` 顶部：`--accent` 金色、`--violet` 群青、`--ink` 象牙白。
+**首屏的转盘**：首屏的天空是一块转盘，圆心在首屏下方。上半圆是夜（油画土星，`planet-*.webp` 叠在黑色画布
+`canvas.jpg` 上），下半圆倒着放黄昏（日落后的余晖 `dusk-*.webp`，金星和留下的土星环 `star-*.webp`）。右上角的切换按钮
+每按一次，转盘转半圈（1.5 秒，始终同一方向），按钮里的小转盘跟着转；系统设置了"减少动态效果"的访客直接切换，不转。
+尺寸和星球的位置由 `site.js` 量出来写进 CSS 变量，所以任何屏幕都对得上。重画这些图：
+
+- 夜：`python3 tools/paint_planet.py <输出目录>`（环的大小 `RX`、`RY`、倾角 `TILT`，颜色 `SILVER`、`GOLD`）
+- 黄昏：`python3 tools/paint_dusk.py <输出目录>`（天空颜色在 `SKY` 列表，云在 `CLOUDS` 列表；用到 `tools/oil.py`）
+
+两个脚本都需要 numpy、Pillow、scipy，把生成的 webp/jpg 拷回 `assets/img/`。主色在 `site.css` 顶部：`--accent` 金色、
+`--violet` 群青、`--ink` 象牙白。
 
 **加 GitHub 链接**：在 `index.html` 首屏的 `<div class="links">` 里有一行注释，照着做即可。
 
-**改默认配色**：页面默认跟随访客系统的深浅色（深色"夜空"、浅色"象牙纸面"），右上角按钮可切换。想固定为深色，把 `index.html` 第二行改成
+**改默认配色**：页面默认跟随访客系统的深浅色（深色"夜空"、浅色"黄昏 + 象牙纸面"），右上角按钮可切换。想固定为深色，把 `index.html` 第二行改成
 `<html lang="en" class="no-js" data-theme="dark">`。
 
 **页脚的 "Last updated"**：改完内容后顺手更新一下 `index.html` 最底部的日期。
