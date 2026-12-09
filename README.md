@@ -8,9 +8,11 @@ minute after it is committed.
 
 ```
 index.html          the whole page: every section is plain HTML, edit it directly
-assets/site.css     colors (dark and light), layout
+assets/site.css     colors (night and ivory paper), fonts, layout
+assets/fonts/       Cormorant Garamond for headings (OFL), cut down to Latin
 assets/site.js      theme switch, menu highlight, the list of blog posts
-assets/img/         the portrait (two sizes, JPEG and WebP), project pictures, the link-preview card, the icon
+assets/img/         project pictures, the link-preview card, the icon
+tools/gen_orbits.py optional: regenerates the planet-and-orbits drawing on the first screen (prints SVG)
 blog/               posts.js lists the posts; a post is one Markdown file, or a link to a post elsewhere
 post.html           shows one post
 ```
@@ -60,11 +62,13 @@ post.html           shows one post
 { url: "https://example.com/my-post", title: "My post", date: "2026-12-01", summary: "One sentence about it." },
 ```
 
-**换照片**：替换 `assets/img/` 下的四个 `yuhang-du-*` 文件（360 和 720 像素的正方形，JPEG 和 WebP 各一份）。
+**首屏的星球图**：是 `index.html` 里 `<div class="planet">` 中的一段内联 SVG，颜色取自 `site.css`，所以会跟着深浅色切换。
+想改形状，编辑 `tools/gen_orbits.py`（轨道参数在 `orbits` 列表里），运行 `python3 tools/gen_orbits.py`，用输出替换那段
+`<svg class="orbits">…</svg>`。不想要可以整段删掉。主色在 `site.css` 顶部：`--accent` 金色、`--violet` 群青、`--ink` 象牙白。
 
 **加 GitHub 链接**：在 `index.html` 首屏的 `<div class="links">` 里有一行注释，照着做即可。
 
-**改默认配色**：页面默认跟随访客系统的深浅色，右上角按钮可切换。想固定为深色，把 `index.html` 第二行改成
+**改默认配色**：页面默认跟随访客系统的深浅色（深色"夜空"、浅色"象牙纸面"），右上角按钮可切换。想固定为深色，把 `index.html` 第二行改成
 `<html lang="en" class="no-js" data-theme="dark">`。
 
 **页脚的 "Last updated"**：改完内容后顺手更新一下 `index.html` 最底部的日期。
@@ -73,3 +77,6 @@ post.html           shows one post
 
 `assets/vendor/marked.umd.js` is [marked](https://github.com/markedjs/marked) 18.3.0 (MIT), used to show blog posts.
 Its license is in `assets/vendor/marked.LICENSE.txt`.
+
+`assets/fonts/cormorant-garamond*.woff2` are [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant) by the
+Cormorant Project Authors, under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`), subset to Latin, weights 400–600.
