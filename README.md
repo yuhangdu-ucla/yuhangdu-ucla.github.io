@@ -11,8 +11,8 @@ index.html          the whole page: every section is plain HTML, edit it directl
 assets/site.css     colors (night and ivory paper), fonts, layout
 assets/fonts/       Cormorant Garamond for headings (OFL), cut down to Latin
 assets/site.js      theme switch, menu highlight, the list of blog posts
-assets/img/         project pictures, the link-preview card, the icon
-tools/gen_orbits.py optional: regenerates the planet-and-orbits drawing on the first screen (prints SVG)
+assets/img/         the planet painting and canvas, project pictures, the link-preview card, the icon
+tools/paint_planet.py optional: repaints the planet picture and the black canvas on the first screen
 blog/               posts.js lists the posts; a post is one Markdown file, or a link to a post elsewhere
 post.html           shows one post
 ```
@@ -62,9 +62,11 @@ post.html           shows one post
 { url: "https://example.com/my-post", title: "My post", date: "2026-12-01", summary: "One sentence about it." },
 ```
 
-**首屏的星球图**：是 `index.html` 里 `<div class="planet">` 中的一段内联 SVG，颜色取自 `site.css`，所以会跟着深浅色切换。
-想改形状，编辑 `tools/gen_orbits.py`（轨道参数在 `orbits` 列表里），运行 `python3 tools/gen_orbits.py`，用输出替换那段
-`<svg class="orbits">…</svg>`。不想要可以整段删掉。主色在 `site.css` 顶部：`--accent` 金色、`--violet` 群青、`--ink` 象牙白。
+**首屏的星球画**：是一张程序生成的"油画"（`assets/img/planet-800.webp`、`planet-1600.webp`，透明背景），叠在刷过的黑色画布
+`assets/img/canvas.jpg`（可平铺）上。首屏在深浅两种主题下都保持深色，像挂在页面上的一幅画。想重画：编辑
+`tools/paint_planet.py`（环的大小 `RX`、`RY`、倾角 `TILT`，颜色 `SILVER`、`GOLD`，随机种子在开头），运行
+`python3 tools/paint_planet.py <输出目录>`（需要 numpy、Pillow、scipy），把生成的三个文件拷回 `assets/img/`。
+主色在 `site.css` 顶部：`--accent` 金色、`--violet` 群青、`--ink` 象牙白。
 
 **加 GitHub 链接**：在 `index.html` 首屏的 `<div class="links">` 里有一行注释，照着做即可。
 

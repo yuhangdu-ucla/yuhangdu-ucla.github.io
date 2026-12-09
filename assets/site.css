@@ -1,5 +1,5 @@
 /* Yuhang Du: personal homepage. One stylesheet, no build step, no external requests.
-   Look: black, ivory and gold, with a little ultramarine; orbits, grain and hairlines.
+   Look: black, ivory and gold, with a little ultramarine; an oil-painted planet, grain and hairlines.
    Colors are roles. Dark ("night") is the default; the light values ("ivory paper") follow, and apply when the
    visitor's system asks for a light page or when the toggle sets data-theme="light". */
 
@@ -20,9 +20,6 @@
   --accent-ink: #0a0a0b;
   --accent-wash: rgba(212, 176, 106, 0.08);
   --violet: #7a70e6;       /* ultramarine, used sparingly */
-  --corona: #efe7d4;
-  --sphere-hi: #f6f1e4; --sphere-mid: #cdc4b0; --sphere-lo: #4a463c;
-  --band: #8e8c85; --band-op: 0.075;
   --grain-op: 0.07;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
@@ -38,7 +35,7 @@
     --bg: #f3eee3; --surface: #f8f4ec; --surface-2: #ebe4d5;
     --ink: #1b1915; --ink-2: #57524a; --ink-3: #8a8476; --hair: #ddd4c2;
     --accent: #8f6a26; --accent-ink: #f8f4ec; --accent-wash: rgba(143, 106, 38, 0.07);
-    --violet: #4a40b8; --corona: #fffaf0; --sphere-hi: #fffdf7; --sphere-mid: #d8cdb6; --sphere-lo: #7d725e; --band: #a49a86; --band-op: 0.12; --grain-op: 0.10;
+    --violet: #4a40b8; --grain-op: 0.10;
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .07 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     --shadow: 0 18px 44px rgba(60, 45, 20, 0.14);
   }
@@ -48,7 +45,7 @@
   --bg: #f3eee3; --surface: #f8f4ec; --surface-2: #ebe4d5;
   --ink: #1b1915; --ink-2: #57524a; --ink-3: #8a8476; --hair: #ddd4c2;
   --accent: #8f6a26; --accent-ink: #f8f4ec; --accent-wash: rgba(143, 106, 38, 0.07);
-  --violet: #4a40b8; --corona: #fffaf0; --sphere-hi: #fffdf7; --sphere-mid: #d8cdb6; --sphere-lo: #7d725e; --band: #a49a86; --band-op: 0.12; --grain-op: 0.10;
+  --violet: #4a40b8; --grain-op: 0.10;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .07 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --shadow: 0 18px 44px rgba(60, 45, 20, 0.14);
 }
@@ -87,22 +84,18 @@ button { font: inherit; color: inherit; }
 :root[data-theme="light"] .theme .sun { display: block; } :root[data-theme="light"] .theme .moon { display: none; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .theme .sun { display: block; } :root:not([data-theme="dark"]) .theme .moon { display: none; } }
 
-/* ---- first screen: a planet at the center of an orbit drawing */
-.hero { min-height: min(100vh, 1080px); min-height: min(100svh, 1080px); display: grid; place-items: center; text-align: center; padding: 120px 24px 84px; position: relative; overflow: hidden; isolation: isolate; }
-.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 160px; background: linear-gradient(transparent, var(--bg)); z-index: 0; pointer-events: none; }
+/* ---- first screen: an oil-painted planet on a brushed black canvas. It stays night in both themes, like a painting
+   hung on the page; .night gives it (and the bar above it, before scrolling) the dark colors. */
+.night, .js .nav:not(.solid) {
+  --bg: #0a0a0b; --surface: #121213; --ink: #ece6d9; --ink-2: #a8a295; --ink-3: #77736a; --hair: #2e2d31;
+  --accent: #d4b06a; --accent-ink: #0a0a0b; color: var(--ink);
+}
+.hero { min-height: min(100vh, 1080px); min-height: min(100svh, 1080px); display: grid; place-items: center; text-align: center; padding: 120px 24px 84px; position: relative; overflow: hidden; isolation: isolate;
+  background: #0a0a0b url("img/canvas.jpg") center / 900px; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 140px; background: linear-gradient(transparent, #0a0a0b); z-index: 0; pointer-events: none; }
 .hero > div { position: relative; z-index: 1; }
-.planet { position: relative; width: var(--av); height: var(--av); margin: 0 auto 38px; }
-.planet .band { position: absolute; left: 50%; top: 50%; width: calc(var(--av) * 1.55); height: 300vmax; transform: translate(-50%, -50%) rotate(-38deg); background-color: var(--band); background-image: var(--grain); opacity: var(--band-op); z-index: -3; pointer-events: none;
-  -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
-.planet .axis { position: absolute; left: 50%; top: 50%; width: 1px; height: 300vmax; transform: translate(-50%, -50%); background: linear-gradient(transparent, var(--ink-3) 35%, var(--ink-3) 65%, transparent); opacity: 0.35; z-index: -2; pointer-events: none; }
-.orbits { position: absolute; left: 50%; top: 50%; width: calc(var(--av) * 1140 / 208); height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; overflow: visible; }
-.orbits { z-index: -1; }
-.o-gold { stroke: var(--accent); }
-.o-ivory { stroke: var(--ink); }
-.o-gold-fill { fill: var(--accent); }
-.o-ivory-fill { fill: var(--ink); }
-.sph-dark { stroke: var(--sphere-lo); opacity: 0.35; }
-.sph-light { stroke: #fff; opacity: 0.45; }
+.planet { position: relative; width: var(--av); height: var(--av); margin: 0 auto 56px; }
+.painting { position: absolute; left: 50%; top: 50%; width: calc(var(--av) * 4); max-width: none; height: auto; transform: translate(-50%, -50%); z-index: -1; pointer-events: none; user-select: none; }
 .hero h1 { font-family: var(--serif); font-size: clamp(54px, 9.5vw, 92px); line-height: 1; letter-spacing: -0.01em; font-weight: 500; }
 .hero h1 span { display: block; font-family: var(--sans); font-size: max(15px, 0.2em); font-weight: 400; letter-spacing: 0.5em; padding-left: 0.5em; color: var(--ink-3); margin-top: 18px; }
 .role { margin-top: 26px; font-size: clamp(17px, 2.4vw, 20px); color: var(--ink); }
@@ -253,7 +246,7 @@ footer a:hover { color: var(--accent); }
   .cue svg { animation: none; }
 }
 @media (max-width: 640px) {
-  :root { --av: 168px; }
+  :root { --av: 136px; }
   body { font-size: 16px; }
   .nav nav { gap: 16px; }
   .brand { display: none; }
@@ -267,7 +260,7 @@ footer a:hover { color: var(--accent); }
   section.block { padding-top: 56px; }
 }
 @media print {
-  .nav, .cue, .theme, .orbits, .planet .band, .planet .axis, body::after { display: none; }
+  .nav, .cue, .theme, .planet, body::after { display: none; }
   body { background: #fff; color: #000; }
-  .hero { min-height: 0; padding: 20px 0; }
+  .hero { min-height: 0; padding: 20px 0; background: none; color: #000; }
 }

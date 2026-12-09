@@ -42,10 +42,6 @@
     var nl = document.getElementById("nav-blogs"); if (nl) nl.hidden = false;
   }
 
-  // the moon on the first screen stops for visitors who ask for less motion
-  var orb = document.querySelector(".orbits");
-  if (orb && orb.pauseAnimations && window.matchMedia("(prefers-reduced-motion: reduce)").matches) orb.pauseAnimations();
-
   // highlight the section in view
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav nav a[href^='#']"));
   if ("IntersectionObserver" in window) {
