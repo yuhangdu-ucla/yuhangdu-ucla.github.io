@@ -75,8 +75,7 @@ post.html           shows one post
 
 **加 GitHub 链接**：在 `index.html` 首屏的 `<div class="links">` 里有一行注释，照着做即可。
 
-**改默认配色**：页面默认跟随访客系统的深浅色（深色"夜空"、浅色"黄昏 + 象牙纸面"），右上角按钮可切换。想固定为深色，把 `index.html` 第二行改成
-`<html lang="en" class="no-js" data-theme="dark">`。
+**深浅色**：默认永远是深色（夜空），不跟随访客系统；只有点右上角的切换按钮才变成浅色（黄昏 + 象牙纸面），选择会记在访客浏览器里。
 
 **页脚的 "Last updated"**：改完内容后顺手更新一下 `index.html` 最底部的日期。
 

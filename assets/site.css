@@ -1,7 +1,7 @@
 /* Yuhang Du: personal homepage. One stylesheet, no build step, no external requests.
    Look: black, ivory and gold, with a little ultramarine; an oil-painted planet, grain and hairlines.
-   Colors are roles. Dark ("night") is the default; the light values ("ivory paper") follow, and apply when the
-   visitor's system asks for a light page or when the toggle sets data-theme="light". */
+   Colors are roles. Dark ("night") is always the default; the light values ("dusk" on the first screen, "ivory
+   paper" below) apply only when the visitor presses the switch, which sets data-theme="light". */
 
 /* Cormorant Garamond (SIL Open Font License, assets/fonts/OFL.txt), cut down to Latin, weights 400–600 */
 @font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-garamond.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
@@ -28,17 +28,6 @@
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   --w: 860px;
   --av: 208px;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg: #f3eee3; --surface: #f8f4ec; --surface-2: #ebe4d5;
-    --ink: #1b1915; --ink-2: #57524a; --ink-3: #8a8476; --hair: #ddd4c2;
-    --accent: #8f6a26; --accent-ink: #f8f4ec; --accent-wash: rgba(143, 106, 38, 0.07);
-    --violet: #4a40b8; --grain-op: 0.10;
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .07 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    --shadow: 0 18px 44px rgba(60, 45, 20, 0.14);
-  }
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -82,7 +71,6 @@ button { font: inherit; color: inherit; }
 .theme svg { width: 16px; height: 16px; }
 .theme .sun { display: none; }
 :root[data-theme="light"] .theme .sun { display: block; } :root[data-theme="light"] .theme .moon { display: none; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .theme .sun { display: block; } :root:not([data-theme="dark"]) .theme .moon { display: none; } }
 
 /* ---- first screen: a painted sky on a dial. Night (oil-painted planet on brushed black) is the top half; dusk (an
    evening star in the afterglow) is the bottom half, upside down. The theme turns the dial half a revolution around a
@@ -98,9 +86,7 @@ button { font: inherit; color: inherit; }
 .hero::after { background: linear-gradient(transparent, #0a0a0b); }
 .hero::before { background: linear-gradient(transparent, #f3eee3); opacity: 0; }
 :root[data-theme="light"] .hero::before { opacity: 1; } :root[data-theme="light"] .hero::after { opacity: 0; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .hero::before { opacity: 1; } :root:not([data-theme="dark"]) .hero::after { opacity: 0; } }
 :root[data-theme="light"] .hero { background: linear-gradient(#121129, #2e2a62 45%, #564884 75%, #e59f84 92%, #fbe7c2); }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .hero { background: linear-gradient(#121129, #2e2a62 45%, #564884 75%, #e59f84 92%, #fbe7c2); } }
 
 .sky { --R: 1600px; --W: 100vw; --H: 100vh; --D: 10vh; --px: 50vw; --py: 30vh;
   position: absolute; left: calc(var(--W) / 2 - var(--R)); top: calc(var(--H) + var(--D) - var(--R)); width: calc(var(--R) * 2); height: calc(var(--R) * 2);

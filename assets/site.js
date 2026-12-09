@@ -2,9 +2,8 @@
 (function () {
   var doc = document.documentElement;
 
-  // theme: follows the system until the visitor picks one
-  var sysLight = window.matchMedia("(prefers-color-scheme: light)");
-  function isLight() { return doc.dataset.theme ? doc.dataset.theme === "light" : sysLight.matches; }
+  // theme: dark unless the visitor has pressed the switch (the choice is remembered)
+  function isLight() { return doc.dataset.theme === "light"; }
 
   // the sky dial on the first screen: night on top, dusk below; each switch turns it half a revolution, always the
   // same way round. --turn is on the root so the small dial in the switch turns with it.
@@ -29,7 +28,6 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { sky.classList.add("anim"); doc.classList.add("theme-anim"); }); });
   }
   function follow() { if ((turn % 360 === 180) !== isLight()) { turn += 180; setTurn(); } }
-  if (sysLight.addEventListener) sysLight.addEventListener("change", follow);
 
   var btn = document.getElementById("theme");
   if (btn) btn.addEventListener("click", function () {
